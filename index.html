@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>县域高中生心理发展追踪研究</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2f55;
+  --blue: #2563a8;
+  --teal: #0d7c72;
+  --green: #3d8a4e;
+  --amber: #c8820a;
+  --red: #a82525;
+  --sang: #2563a8;
+  --yuan: #c85c1a;
+  --peer: #3d8a4e;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --ink: #1c1c1c;
+  --muted: #6b6b6b;
+  --line: #e0dbd0;
+  --ltblue: #ddeaf7;
+  --ltgreen: #dff0e4;
+  --ltyellow: #fdf3d4;
+  --ltred: #fde8e8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+/* ── NAV ─────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(26,47,85,0.97);
+  backdrop-filter: blur(8px);
+  padding: 0 2rem;
+  display: flex; align-items: center; gap: 0; height: 52px;
+  overflow-x: auto; scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav .brand {
+  font-family: 'Noto Serif SC', serif;
+  color: #fff; font-size: 0.85rem; font-weight: 700;
+  white-space: nowrap; margin-right: 2rem; flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+nav a {
+  color: rgba(255,255,255,0.72); text-decoration: none;
+  font-size: 0.78rem; padding: 0 0.9rem; height: 52px;
+  display: flex; align-items: center; white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+nav a:hover, nav a.active { color: #fff; border-bottom-color: #6eb4ff; }
+
+/* ── HERO ────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1d4080 50%, #0d3060 100%);
+  padding: 7rem 2rem 4rem;
+  margin-top: 52px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.hero-tag {
+  display: inline-block; background: rgba(110,180,255,0.2);
+  color: #9ec8ff; font-size: 0.75rem; letter-spacing: 0.1em;
+  padding: 0.25rem 0.85rem; border-radius: 2rem; margin-bottom: 1.2rem;
+  border: 1px solid rgba(110,180,255,0.3);
+}
+.hero h1 {
+  font-family: 'Noto Serif SC', serif;
+  color: #fff; font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700; line-height: 1.3; margin-bottom: 0.5rem;
+}
+.hero h2 {
+  color: rgba(255,255,255,0.72); font-size: 1.05rem;
+  font-weight: 400; margin-bottom: 2rem;
+}
+.hero-stats {
+  display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2.5rem;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 0.75rem; padding: 1rem 1.5rem;
+  min-width: 130px;
+}
+.hero-stat .num {
+  font-size: 2rem; font-weight: 700; color: #6eb4ff;
+  font-family: 'Noto Serif SC', serif; display: block;
+}
+.hero-stat .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+
+/* ── LAYOUT ──────────────────────────────────── */
+.container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ── SECTION ─────────────────────────────────── */
+section {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-child { border-bottom: none; }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--navy); color: #fff;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+  padding: 0.25rem 0.75rem; border-radius: 2rem; margin-bottom: 0.75rem;
+}
+.section-num {
+  background: rgba(255,255,255,0.25); border-radius: 50%;
+  width: 1.3rem; height: 1.3rem; display: flex; align-items: center;
+  justify-content: center; font-size: 0.7rem;
+}
+h2.section-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  color: var(--navy); margin-bottom: 0.5rem; font-weight: 700;
+}
+.section-sub {
+  color: var(--muted); font-size: 0.92rem; margin-bottom: 2rem;
+  max-width: 680px;
+}
+
+/* ── INSIGHT BOX ─────────────────────────────── */
+.insight {
+  background: linear-gradient(135deg, #e8f0fc 0%, #eef6ff 100%);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 1.1rem 1.4rem; margin: 1.75rem 0;
+  font-size: 0.95rem; line-height: 1.7;
+}
+.insight-icon { font-size: 1.1rem; margin-right: 0.4rem; }
+.insight strong { color: var(--navy); }
+
+.finding-block {
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.finding-num {
+  background: var(--navy); color: #fff;
+  font-size: 0.8rem; font-weight: 700;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 0.15rem;
+}
+.finding-title { font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; font-size: 0.97rem; }
+.finding-body { font-size: 0.92rem; color: #333; line-height: 1.7; }
+
+/* ── TABLES ──────────────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 0.6rem; box-shadow: 0 1px 6px rgba(0,0,0,0.07); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+thead th {
+  background: var(--navy); color: #fff;
+  padding: 0.7rem 0.9rem; font-size: 0.83rem; font-weight: 600;
+  text-align: left; white-space: nowrap;
+}
+tbody tr { transition: background 0.15s; }
+tbody tr:nth-child(even) { background: #f9f8f6; }
+tbody tr:hover { background: #eef4fc; }
+tbody td {
+  padding: 0.65rem 0.9rem; font-size: 0.87rem;
+  border-bottom: 1px solid #ece9e0; vertical-align: top;
+}
+td.num { text-align: center; font-variant-numeric: tabular-nums; }
+td.center { text-align: center; }
+.tag-sig { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 3rem; font-size: 0.75rem; font-weight: 700; }
+.tag-pos { background: #d4edda; color: #1a6b2f; }
+.tag-neg { background: #fde8e8; color: #8b1a1a; }
+.tag-ns  { background: #f0f0f0; color: #666; }
+.tag-blue { background: var(--ltblue); color: var(--navy); }
+.hl-green td { background: #edfaf1 !important; }
+.hl-yellow td { background: #fef9ec !important; }
+.hl-red td { background: #fdecea !important; }
+.hl-blue td { background: #ebf3fd !important; }
+.school-sang { color: var(--sang); font-weight: 600; }
+.school-yuan { color: var(--yuan); font-weight: 600; }
+
+/* ── CHART CARDS ─────────────────────────────── */
+.chart-grid { display: grid; gap: 1.5rem; margin: 1.5rem 0; }
+.chart-grid-2 { grid-template-columns: 1fr 1fr; }
+.chart-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.chart-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 0.75rem; padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.chart-card h3 {
+  font-size: 0.87rem; font-weight: 600; color: var(--navy);
+  margin-bottom: 0.25rem;
+}
+.chart-card p { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
+.chart-container { position: relative; }
+
+/* ── TERM TABLE ──────────────────────────────── */
+.term-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.6rem; margin: 1.5rem 0;
+}
+.term-item {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 0.5rem; padding: 0.7rem 1rem;
+}
+.term-item .abbr { font-weight: 700; color: var(--blue); font-size: 0.88rem; }
+.term-item .def  { font-size: 0.82rem; color: #444; margin-top: 0.2rem; }
+
+/* ── STAT CARDS ──────────────────────────────── */
+.stat-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+.stat-card {
+  flex: 1; min-width: 140px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 0.75rem; padding: 1rem 1.25rem;
+  text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.stat-card .big { font-size: 2rem; font-weight: 700; font-family: 'Noto Serif SC', serif; display: block; }
+.stat-card .small { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+.stat-card.sang .big { color: var(--sang); }
+.stat-card.yuan .big { color: var(--yuan); }
+.stat-card.peer .big { color: var(--peer); }
+.stat-card.neutral .big { color: var(--navy); }
+
+/* ── PATH DIAGRAM ────────────────────────────── */
+.path-diagram {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 0.75rem; padding: 2rem; margin: 1.5rem 0;
+  overflow-x: auto;
+}
+.path-svg { display: block; margin: 0 auto; max-width: 100%; }
+
+/* ── DELTA BADGES ────────────────────────────── */
+.delta { display: inline-flex; align-items: center; gap: 0.25rem; }
+.delta.up { color: var(--green); }
+.delta.dn { color: var(--red); }
+.delta.flat { color: var(--muted); }
+.delta::before { font-weight: 700; }
+.delta.up::before { content: "↑"; }
+.delta.dn::before { content: "↓"; }
+.delta.flat::before { content: "→"; }
+
+/* ── SCHOOL LEGEND ───────────────────────────── */
+.legend {
+  display: flex; gap: 1.25rem; flex-wrap: wrap;
+  font-size: 0.82rem; margin-bottom: 0.75rem;
+}
+.legend-item { display: flex; align-items: center; gap: 0.4rem; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 700px) {
+  .chart-grid-2, .chart-grid-3 { grid-template-columns: 1fr; }
+  .term-grid { grid-template-columns: 1fr; }
+  .stat-row { flex-direction: column; }
+}
+
+/* ── SCROLL ANIMATION ────────────────────────── */
+.fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── NOTE ────────────────────────────────────── */
+.note {
+  font-size: 0.8rem; color: var(--muted); font-style: italic;
+  margin-top: 0.5rem; padding-top: 0.5rem;
+  border-top: 1px dashed var(--line);
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+.school-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.18rem 0.65rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 600;
+}
+.sang-badge { background: #ddeaf7; color: var(--sang); }
+.yuan-badge { background: #fde8d4; color: var(--yuan); }
+
+/* ── MECHANISM CARDS ─────────────────────────── */
+.mech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.mech-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 0.75rem; padding: 1.1rem 1.2rem;
+  border-top: 3px solid var(--blue);
+}
+.mech-card.green { border-top-color: var(--green); }
+.mech-card.amber { border-top-color: var(--amber); }
+.mech-card .path-b { font-size: 0.78rem; color: var(--muted); }
+.mech-card .coef { font-size: 1.4rem; font-weight: 700; color: var(--navy); font-family: 'Noto Serif SC', serif; }
+.mech-card .label { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+
+/* ── FOOTER ──────────────────────────────────── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,0.65);
+  text-align: center; padding: 2rem;
+  font-size: 0.82rem; margin-top: 0;
+}
+footer strong { color: #fff; }
+
+/* progress bars */
+.bar-wrap { display: flex; align-items: center; gap: 0.75rem; margin: 0.4rem 0; font-size: 0.85rem; }
+.bar-label { width: 80px; flex-shrink: 0; text-align: right; font-size: 0.8rem; color: var(--muted); }
+.bar-track { flex: 1; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 5px; transition: width 1s ease; }
+.bar-val { width: 55px; flex-shrink: 0; font-weight: 600; font-size: 0.82rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="brand">📊 县域高中生心理发展研究</span>
+  <a href="#overview">研究设计</a>
+  <a href="#rq1">问题一</a>
+  <a href="#rq2">问题二</a>
+  <a href="#rq3">问题三</a>
+  <a href="#rq4">问题四</a>
+  <a href="#rq5">问题五</a>
+  <a href="#rq6">问题六</a>
+  <a href="#rq7">问题七</a>
+  <a href="#synthesis">综合发现</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">PEER 毅恒挚友 · 2024–2025学年</div>
+    <h1>县域高中生心理发展追踪研究</h1>
+    <h2>七项研究问题综合分析报告 · 桑植一中 + 沅陵六中</h2>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">775</span><span class="lbl">完成两轮追踪的学生</span></div>
+      <div class="hero-stat"><span class="num">2</span><span class="lbl">所县域高中</span></div>
+      <div class="hero-stat"><span class="num">4</span><span class="lbl">心理发展维度</span></div>
+      <div class="hero-stat"><span class="num">7</span><span class="lbl">核心研究问题</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-label"><span class="section-num">0</span>阅读指南 · 研究设计</div>
+  <h2 class="section-title">这是一项怎样的研究？</h2>
+  <p class="section-sub">跨越两年，追踪同一批学生从高一到高二的心理成长轨迹，探寻PEER项目的影响机制。</p>
+
+  <p style="font-size:0.95rem;margin-bottom:1.5rem;line-height:1.85;">
+    2023–2024学年，我们在桑植一中和沅陵六中同时发放第一轮问卷；2024–2025学年再次向同一批学生发放第二轮问卷，通过身份证后四位与出生日期将两年数据精确匹配。最终 <strong>775名学生</strong>完成两次调查，构成本报告的分析样本。
+  </p>
+
+  <div class="two-col">
+    <div>
+      <h3 style="font-family:'Noto Serif SC';font-size:1rem;color:var(--navy);margin-bottom:1rem;">📌 五项心理发展指标</h3>
+      <div class="finding-block"><div class="finding-num" style="background:var(--blue)">1</div><div><div class="finding-title">自我效能感</div><div class="finding-body">相信自己能解决问题的信心（4点量表）</div></div></div>
+      <div class="finding-block"><div class="finding-num" style="background:var(--teal)">2</div><div><div class="finding-title">心理韧性</div><div class="finding-body">从挫折中恢复的能力（5点量表）</div></div></div>
+      <div class="finding-block"><div class="finding-num" style="background:var(--green)">3</div><div><div class="finding-title">社会支持感</div><div class="finding-body">感受到家人朋友关心的程度（7点量表）</div></div></div>
+      <div class="finding-block"><div class="finding-num" style="background:var(--amber)">4</div><div><div class="finding-title">公民参与</div><div class="finding-body">关心并投身社区事务的意愿与行动（综合子量表）</div></div></div>
+      <div class="finding-block"><div class="finding-num" style="background:var(--red)">5</div><div><div class="finding-title">归属感与获得感（第二年）</div><div class="finding-body">在PEER中感受到的归属体验与个人成长</div></div></div>
+    </div>
+    <div>
+      <h3 style="font-family:'Noto Serif SC';font-size:1rem;color:var(--navy);margin-bottom:1rem;">📖 术语说明</h3>
+      <div class="term-grid" style="grid-template-columns:1fr;">
+        <div class="term-item"><div class="abbr">家庭社会经济地位（SES）</div><div class="def">综合父母学历与家庭经济条件的背景指标</div></div>
+        <div class="term-item"><div class="abbr">大鱼小池效应（BFLPE）</div><div class="def">在强手环境中即便客观优秀也会降低自我评价的现象</div></div>
+        <div class="term-item"><div class="abbr">效应量 Cohen's d</div><div class="def">d≥0.2小效应 / d≥0.5中效应 / d≥0.8大效应</div></div>
+        <div class="term-item"><div class="abbr">p值（统计显著性）</div><div class="def">p&lt;0.05较显著 / p&lt;0.01很显著 / p&lt;0.001极显著</div></div>
+        <div class="term-item"><div class="abbr">回归系数 B</div><div class="def">某因素每变化1单位，预测结果的净变化量</div></div>
+        <div class="term-item"><div class="abbr">中介效应</div><div class="def">A通过影响B，间接影响C的路径（A→B→C）</div></div>
+        <div class="term-item"><div class="abbr">调节效应</div><div class="def">第三变量改变了A对B影响的强度或方向</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>研究问题</th><th>核心提问</th><th>分析方法</th><th class="center">有效人数</th></tr></thead>
+      <tbody>
+        <tr><td>问题一</td><td>两所学校的学生有哪些基本差异？</td><td>描述统计 + 差异检验</td><td class="center">775</td></tr>
+        <tr><td>问题二</td><td>心理状态从高一到高二发生了哪些变化？</td><td>配对比较（同一批人前后对比）</td><td class="center">775</td></tr>
+        <tr><td>问题三</td><td>学校、家庭、留守、成绩，哪个因素影响最大？</td><td>多因素同时回归分析</td><td class="center">~595</td></tr>
+        <tr><td>问题四</td><td>班内排名靠前 vs 学校整体水平高，哪个更提升自信？</td><td>大鱼小池效应检验</td><td class="center">701</td></tr>
+        <tr><td>问题五</td><td>留守学生控制家庭经济后有何独特规律？</td><td>分组比较 + 回归分析</td><td class="center">760</td></tr>
+        <tr><td>问题六</td><td>公民参与如何变化？两校差异？PEER的影响？</td><td>分组比较 + 交互分析</td><td class="center">775</td></tr>
+        <tr><td>问题七</td><td>PEER的影响机制是什么？两校效果一样吗？</td><td>中介效应 + 调节效应分析</td><td class="center">611</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- RQ1 -->
+<section id="rq1">
+  <div class="section-label"><span class="section-num">1</span>问题一</div>
+  <h2 class="section-title">两所学校的学生有哪些基本差异？</h2>
+  <p class="section-sub">775名学生中，桑植一中608人（78.5%），沅陵六中167人（21.5%）。两校在家庭贫富和父母学历上差不多，但在留守比例和生源结构上存在系统性分化。</p>
+
+  <div class="stat-row">
+    <div class="stat-card sang"><span class="big">608</span><span class="small">桑植一中学生（78.5%）</span></div>
+    <div class="stat-card yuan"><span class="big">167</span><span class="small">沅陵六中学生（21.5%）</span></div>
+    <div class="stat-card neutral"><span class="big">58.2%</span><span class="small">总体留守比例（N=451）</span></div>
+    <div class="stat-card peer"><span class="big">775</span><span class="small">完成两轮追踪匹配</span></div>
+  </div>
+
+  <div class="chart-grid chart-grid-2 fade-in">
+    <div class="chart-card">
+      <h3>两校关键背景指标对比</h3>
+      <p>家庭经济·学历·留守·成绩（各指标已标准化至百分比便于比较）</p>
+      <div class="chart-container" style="height:280px">
+        <canvas id="rq1CompareChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>两校留守比例与成绩分布</h3>
+      <p>留守定义：父亲或母亲目前不在家同住</p>
+      <div class="chart-container" style="height:280px">
+        <canvas id="rq1LeftBehindChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>比较维度</th><th>桑植一中（N=608）</th><th>沅陵六中（N=167）</th><th>统计检验</th><th class="center">是否显著</th></tr></thead>
+      <tbody>
+        <tr><td>家庭经济条件（1–5分）</td><td>2.80 ± 0.56</td><td>2.69 ± 0.56</td><td>t = 2.21，p = 0.027</td><td class="center"><span class="tag-sig tag-pos">显著 *</span></td></tr>
+        <tr><td>父母最高学历（1–11分）</td><td>5.08 ± 1.97</td><td>5.03 ± 1.69</td><td>t = 0.30，p = 0.765</td><td class="center"><span class="tag-sig tag-ns">无差异</span></td></tr>
+        <tr class="hl-yellow"><td><strong>留守比例（父/母不在家）</strong></td><td>55.9%</td><td><strong>66.5%</strong></td><td>χ² = 5.56，p = 0.018</td><td class="center"><span class="tag-sig tag-neg">显著 *</span></td></tr>
+        <tr class="hl-green"><td><strong>高一年级排名百分位</strong></td><td><strong>52.7%</strong></td><td>44.6%</td><td>t = 2.47，p = 0.014</td><td class="center"><span class="tag-sig tag-pos">显著 *</span></td></tr>
+        <tr><td>女生比例</td><td>53.1%</td><td>56.3%</td><td>χ² = 0.41，p = 0.521</td><td class="center"><span class="tag-sig tag-ns">无差异</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>核心发现：</strong>两所学校学生在家庭贫富和父母学历上相差无几，但有两个关键差异：
+    <strong>沅陵六中有超过三分之二的学生父母不在身边</strong>（66.5% vs 55.9%），而桑植一中在高一入学时年级排名整体更靠前（52.7% vs 44.6%）。这意味着两校的学习环境和成长起点并不在同一条起跑线上。
+  </div>
+</section>
+
+<!-- RQ2 -->
+<section id="rq2">
+  <div class="section-label"><span class="section-num">2</span>问题二</div>
+  <h2 class="section-title">学生从高一到高二，心理状态发生了哪些变化？</h2>
+  <p class="section-sub">追踪同一批学生前后两年的心理指标，整体呈现"三升一稳"格局：三个维度显著提升，社会支持感基本不变。</p>
+
+  <div class="chart-grid chart-grid-2 fade-in">
+    <div class="chart-card">
+      <h3>四维度高一→高二变化（全体，N=775）</h3>
+      <p>各量表得分已换算为百分比（0–100%）便于跨量表比较</p>
+      <div class="chart-container" style="height:300px">
+        <canvas id="rq2OverallChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>两校分维度变化轨迹对比</h3>
+      <p>
+        <span class="school-badge sang-badge">● 桑植一中</span>
+        <span class="school-badge yuan-badge" style="margin-left:0.5rem">● 沅陵六中</span>
+      </p>
+      <div class="chart-container" style="height:300px">
+        <canvas id="rq2SchoolChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>维度</th><th>高一均值</th><th>高二均值</th><th>提升幅度</th><th>统计检验</th><th class="center">效应量d</th><th>变化程度</th></tr></thead>
+      <tbody>
+        <tr class="hl-green"><td><strong>自我效能感</strong>（满分4）</td><td>2.273</td><td>2.537</td><td><span class="delta up">+0.265</span></td><td>t = 10.54, p &lt; .001</td><td class="center">0.38</td><td><span class="tag-sig tag-pos">中等效应 ↑↑</span></td></tr>
+        <tr class="hl-green"><td><strong>心理韧性</strong>（满分5）</td><td>3.362</td><td>3.468</td><td><span class="delta up">+0.106</span></td><td>t = 3.66, p &lt; .001</td><td class="center">0.13</td><td><span class="tag-sig tag-blue">小幅提升 ↑</span></td></tr>
+        <tr><td><strong>社会支持感</strong>（满分7）</td><td>5.181</td><td>5.139</td><td><span class="delta flat">-0.042</span></td><td>t = 0.93, p = .354</td><td class="center">0.03</td><td><span class="tag-sig tag-ns">基本不变 →</span></td></tr>
+        <tr class="hl-green"><td><strong>公民参与</strong>（综合子量表）</td><td>3.828</td><td>4.168</td><td><span class="delta up">+0.339</span></td><td>t = 9.32, p &lt; .001</td><td class="center">0.34</td><td><span class="tag-sig tag-pos">中等效应 ↑↑</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-family:'Noto Serif SC';font-size:1.05rem;color:var(--navy);margin:1.5rem 0 0.5rem;">公民参与：行动比观念变得更快</h3>
+  <div class="chart-grid chart-grid-2 fade-in">
+    <div class="chart-card">
+      <h3>公民态度 vs 行为维度变化对比</h3>
+      <p>行为变化（Δ=+0.48）远大于态度变化（Δ=+0.20）</p>
+      <div class="chart-container" style="height:250px">
+        <canvas id="rq2CivicChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>两校各维度变化显著性对比</h3>
+      <p>绿色=显著提升 / 灰色=不显著</p>
+      <div style="margin-top:0.75rem">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem;font-size:0.82rem;">
+          <div></div>
+          <div style="text-align:center;font-weight:600;color:var(--sang)">桑植一中</div>
+          <div style="text-align:center;font-weight:600;color:var(--yuan)">沅陵六中</div>
+          <div style="font-weight:600;padding:0.5rem 0;">自我效能感</div>
+          <div style="text-align:center;padding:0.5rem;background:#edfaf1;border-radius:4px;color:#1a6b2f;font-weight:600">Δ+0.292 ***</div>
+          <div style="text-align:center;padding:0.5rem;background:#edfaf1;border-radius:4px;color:#1a6b2f;font-weight:600">Δ+0.164 **</div>
+          <div style="font-weight:600;padding:0.5rem 0;">心理韧性</div>
+          <div style="text-align:center;padding:0.5rem;background:#edfaf1;border-radius:4px;color:#1a6b2f;font-weight:600">Δ+0.100 **</div>
+          <div style="text-align:center;padding:0.5rem;background:#f5f5f5;border-radius:4px;color:#888">Δ+0.128 ns</div>
+          <div style="font-weight:600;padding:0.5rem 0;">社会支持</div>
+          <div style="text-align:center;padding:0.5rem;background:#f5f5f5;border-radius:4px;color:#888">Δ-0.009 ns</div>
+          <div style="text-align:center;padding:0.5rem;background:#f5f5f5;border-radius:4px;color:#888">Δ-0.167 ns</div>
+          <div style="font-weight:600;padding:0.5rem 0;">公民参与</div>
+          <div style="text-align:center;padding:0.5rem;background:#edfaf1;border-radius:4px;color:#1a6b2f;font-weight:600">Δ+0.365 ***</div>
+          <div style="text-align:center;padding:0.5rem;background:#edfaf1;border-radius:4px;color:#1a6b2f;font-weight:600">Δ+0.238 **</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>核心发现：</strong>各维度发展节律不同步——自我效能感和公民参与效应最大，社会支持感完全没有显著变化。<strong>桑植一中三个维度显著提升；沅陵六中仅两个维度显著，心理韧性和社会支持均无明显变化。</strong>社会支持感依赖稳定的人际结构，不会随年级增长自然提升，这对支持性干预的设计有重要启示。
+  </div>
+</section>
+
+<!-- RQ3 -->
+<section id="rq3">
+  <div class="section-label"><span class="section-num">3</span>问题三</div>
+  <h2 class="section-title">哪些因素影响了学生的心理发展？</h2>
+  <p class="section-sub">将五大因素同时放入回归模型（控制高一基线），看谁能独立预测高二的心理状态。红色=负向影响，绿色=正向影响。</p>
+
+  <div class="chart-card fade-in">
+    <h3>多因素回归热图——各因素对四项发展指标的B系数</h3>
+    <p>颜色深浅代表影响强弱，★=统计显著</p>
+    <div class="chart-container" style="height:260px">
+      <canvas id="rq3HeatChart"></canvas>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in" style="margin-top:1.5rem">
+    <table>
+      <thead><tr><th>影响因素</th><th class="center">→自我效能感</th><th class="center">→心理韧性</th><th class="center">→社会支持</th><th class="center">→公民参与</th><th>整体判断</th></tr></thead>
+      <tbody>
+        <tr class="hl-yellow"><td><strong>学校（沅陵六中）</strong></td><td class="center"><span class="tag-sig tag-neg">−0.204**</span></td><td class="center"><span class="tag-sig tag-neg">−0.170*</span></td><td class="center"><span class="tag-sig tag-neg">−0.481***</span></td><td class="center"><span class="tag-sig tag-neg">−0.221*</span></td><td>四项全部显著，<strong>影响最大</strong></td></tr>
+        <tr><td>家庭经济条件（越富裕）</td><td class="center">0.016</td><td class="center">0.010</td><td class="center">0.094</td><td class="center">0.080</td><td>四项均不显著</td></tr>
+        <tr class="hl-green"><td><strong>父母学历（越高）</strong></td><td class="center"><span class="tag-sig tag-pos">+0.041**</span></td><td class="center">0.030 †</td><td class="center">0.026</td><td class="center">0.018</td><td>主要影响自我效能感</td></tr>
+        <tr class="hl-green"><td><strong>留守经历（父/母不在家）</strong></td><td class="center"><span class="tag-sig tag-pos">+0.131*</span></td><td class="center">0.046</td><td class="center">−0.068</td><td class="center">0.018</td><td>意外正效应，见问题五</td></tr>
+        <tr><td>高一成绩排名（越靠前）</td><td class="center">0.052</td><td class="center">0.178 †</td><td class="center">0.195</td><td class="center">0.058</td><td>整体不显著</td></tr>
+        <tr style="background:#f5f0e8"><td><strong>模型解释力 R²</strong></td><td class="center">0.159</td><td class="center">0.192</td><td class="center">0.176</td><td class="center">0.083</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="note">† p&lt;0.10 / * p&lt;0.05 / ** p&lt;0.01 / *** p&lt;0.001。学校编码：0=桑植一中，1=沅陵六中，负系数表示沅陵六中得分更低。</p>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>最大的发现：</strong>控制了家庭背景和成绩之后，<strong>就读哪所学校本身</strong>对学生发展有独立影响，四个维度全部显著。反而是家庭经济条件，没有直接的独立影响。父母受过更多教育（文化资本）比家里有多少钱（经济资本）影响更大。这说明学校环境——它的文化氛围、师生关系、资源体系——塑造学生内心世界的力量，可能比我们通常以为的更强。
+  </div>
+</section>
+
+<!-- RQ4 -->
+<section id="rq4">
+  <div class="section-label"><span class="section-num">4</span>问题四</div>
+  <h2 class="section-title">在班里排名靠前，还是学校整体水平高，哪个对自信更有帮助？</h2>
+  <p class="section-sub">检验心理学中著名的"大鱼小池效应"：进入高水平学校会不会因为周围强手太多而压低自信？</p>
+
+  <div class="chart-grid chart-grid-2 fade-in">
+    <div class="chart-card">
+      <h3>排名效应分解结果</h3>
+      <p>将年级排名分解为"校内相对排名"和"学校整体水平"两部分，分别检验</p>
+      <div class="chart-container" style="height:260px">
+        <canvas id="rq4EffectChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>跨校比较：沅陵前25% vs 桑植中间段</h3>
+      <p>如果大鱼小池效应成立，沅陵六中前25%学生应比桑植一中中间学生更有自信</p>
+      <div style="padding:1rem 0">
+        <div style="margin-bottom:1rem">
+          <div class="bar-wrap">
+            <div class="bar-label" style="width:120px">沅陵前25%<br><span style="font-size:0.72rem;color:#999">N=27</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:55.75%;background:var(--yuan)"></div></div>
+            <div class="bar-val" style="color:var(--yuan)">2.230</div>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-label" style="width:120px">桑植中间段<br><span style="font-size:0.72rem;color:#999">40–60%，N=111</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:57.3%;background:var(--sang)"></div></div>
+            <div class="bar-val" style="color:var(--sang)">2.292</div>
+          </div>
+        </div>
+        <div style="background:#f5f5f5;border-radius:0.5rem;padding:0.85rem;font-size:0.85rem;text-align:center;">
+          两组自我效能感均值无显著差异<br>
+          <strong>t = -0.54，p = 0.589</strong><br>
+          <span style="color:var(--muted);font-size:0.8rem">大鱼小池效应未出现</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>预测因素</th><th class="center">B系数</th><th class="center">p值</th><th class="center">是否显著</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td>高一自我效能感（基线）</td><td class="center">0.425</td><td class="center">&lt;.001</td><td class="center"><span class="tag-sig tag-pos">显著 ***</span></td><td>高一越高，高二越高（基线延续）</td></tr>
+        <tr><td>校内相对排名（本校内位置）</td><td class="center">0.081</td><td class="center">0.286</td><td class="center"><span class="tag-sig tag-ns">不显著</span></td><td>班内排名高不高，对自信影响不大</td></tr>
+        <tr class="hl-green"><td><strong>学校整体生源水平</strong></td><td class="center"><strong>2.141</strong></td><td class="center">0.009</td><td class="center"><span class="tag-sig tag-pos">显著 **</span></td><td>整体水平更强的学校，学生自信反而更高</td></tr>
+        <tr style="background:#f5f0e8"><td colspan="2"><strong>模型R²</strong></td><td class="center" colspan="2">0.135</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>大鱼小池效应在这里没有出现，反而相反。</strong>就读于整体水平更高的学校，对学生自信心有正向影响——而不是通常担心的那种"被比较打击"。在县域学校的情境中，同学之间相互激励的力量（同伴溢出效应）可能比相互比较更突出：大家一起努力，共同成长。当然，由于两校样本比例悬殊（桑植608人 vs 沅陵167人），这一结论还需要更多数据支撑。
+  </div>
+</section>
+
+<!-- RQ5 -->
+<section id="rq5">
+  <div class="section-label"><span class="section-num">5</span>问题五</div>
+  <h2 class="section-title">父母不在身边的留守学生，发展轨迹有何不同？</h2>
+  <p class="section-sub">样本中451名学生（58.2%）父亲或母亲目前不在家同住。控制家庭经济条件后，留守经历的独立影响是什么？</p>
+
+  <div class="stat-row">
+    <div class="stat-card yuan"><span class="big">451</span><span class="small">留守学生（58.2%）</span></div>
+    <div class="stat-card sang"><span class="big">324</span><span class="small">非留守学生（41.8%）</span></div>
+    <div class="stat-card peer"><span class="big">+0.316</span><span class="small">留守学生高一→高二自我效能感提升幅度</span></div>
+    <div class="stat-card neutral"><span class="big">+0.193</span><span class="small">非留守学生同期提升幅度</span></div>
+  </div>
+
+  <div class="chart-grid chart-grid-2 fade-in">
+    <div class="chart-card">
+      <h3>高一基线：留守 vs 非留守</h3>
+      <p>留守学生在高一时社会支持感和自我效能感均显著偏低</p>
+      <div class="chart-container" style="height:260px">
+        <canvas id="rq5BaselineChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>"追赶效应"：高一→高二自我效能感轨迹</h3>
+      <p>留守学生起点更低，但提升幅度更大（p = 0.015）</p>
+      <div class="chart-container" style="height:260px">
+        <canvas id="rq5TrajectoryChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>对比项目</th><th>非留守（N=324）</th><th>留守（N=451）</th><th>差异检验</th></tr></thead>
+      <tbody>
+        <tr class="hl-yellow"><td>高一社会支持感（满分7）</td><td>5.353</td><td>5.059</td><td><span class="tag-sig tag-neg">差异极显著 p&lt;.001</span></td></tr>
+        <tr class="hl-yellow"><td>高一自我效能感（满分4）</td><td>2.332</td><td>2.230</td><td><span class="tag-sig tag-neg">差异显著 p=0.011</span></td></tr>
+        <tr class="hl-green"><td><strong>高一→高二自我效能感变化量</strong></td><td><strong>+0.193</strong></td><td><strong>+0.316</strong></td><td><span class="tag-sig tag-pos">追赶效应 p=0.015 *</span></td></tr>
+        <tr><td>社会支持感变化量</td><td>−0.051</td><td>−0.036</td><td><span class="tag-sig tag-ns">无差异 p=0.867</span></td></tr>
+        <tr><td>心理韧性变化量</td><td>+0.080</td><td>+0.125</td><td><span class="tag-sig tag-ns">无差异 p=0.450</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">注：留守状态与社会支持感的交互调节效应不显著（p=0.731），说明社会支持对两组学生的保护作用相似。</p>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>留守学生展现出令人惊讶的追赶潜力。</strong>他们高一时状态确实更差（社会支持感明显更低），但高一到高二自我效能感的提升幅度反而更大。也许是起点较低后的相对恢复，也可能是面对更多挑战的经历让这些学生形成了更强的内在应对能力。<strong>但有一点是确定的：留守对人际支持网络的影响具有结构性，不随年级增长自然消解</strong>（社会支持无追赶效应）。留守学生并非命定发展得更差，合适的环境仍然可以让他们展现强大的成长潜力。
+  </div>
+</section>
+
+<!-- RQ6 -->
+<section id="rq6">
+  <div class="section-label"><span class="section-num">6</span>问题六</div>
+  <h2 class="section-title">公民参与的成长轨迹——两校差异与PEER参与的影响</h2>
+  <p class="section-sub">公民参与包含态度（觉得有责任参与公共事务）和行为（实际行动）两个层面。两校均有正向发展，但出现了重要分化。</p>
+
+  <div class="chart-grid chart-grid-2 fade-in">
+    <div class="chart-card">
+      <h3>两校公民参与分维度变化</h3>
+      <p>态度（7点）/ 行为（5点）/ 综合子量表</p>
+      <div class="chart-container" style="height:280px">
+        <canvas id="rq6SchoolChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>PEER参与强度与公民参与提升的关系</h3>
+      <p>中强度参与效果最好，呈现倒U型曲线</p>
+      <div class="chart-container" style="height:280px">
+        <canvas id="rq6PeerChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col fade-in">
+    <div>
+      <div class="table-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>学校</th><th>公民态度变化</th><th>公民行为变化</th></tr></thead>
+          <tbody>
+            <tr class="hl-blue"><td><span class="school-sang">桑植一中</span></td><td><span class="tag-sig tag-pos">+0.226 ***</span></td><td><span class="tag-sig tag-pos">+0.505 ***</span></td></tr>
+            <tr class="hl-yellow"><td><span class="school-yuan">沅陵六中</span></td><td><span class="tag-sig tag-ns">+0.103 ns</span></td><td><span class="tag-sig tag-pos">+0.373 ***</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:0.5rem">沅陵六中公民态度未见显著提升，但行为维度显著提升</p>
+    </div>
+    <div>
+      <div class="table-wrap" style="margin:0">
+        <table>
+          <thead><tr><th>PEER参与程度</th><th>N</th><th>公民参与提升Δ</th><th>显著性</th></tr></thead>
+          <tbody>
+            <tr><td>未参与（0）</td><td>344</td><td>+0.330</td><td><span class="tag-sig tag-pos">***</span></td></tr>
+            <tr><td>低强度（自习/看书）</td><td>305</td><td>+0.299</td><td><span class="tag-sig tag-pos">***</span></td></tr>
+            <tr class="hl-green"><td><strong>中强度（活动/友毅思）</strong></td><td><strong>81</strong></td><td><strong>+0.602</strong></td><td><span class="tag-sig tag-pos">*** 最大</span></td></tr>
+            <tr><td>高强度（管委会/冬旅人）</td><td>30</td><td>+0.144</td><td><span class="tag-sig tag-ns">ns</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>中强度参与效果最好，深度参与反而不显著。</strong>参与单次活动或友毅思小组（N=81）的学生公民参与提升最大（Δ=+0.602），而参与管委会/冬旅人的学生（N=30）提升反而不显著。这可能与高强度参与者在高二学业压力下难以维持参与有关，也可能说明PEER有一个<strong>效果最佳的参与区间</strong>——不需要非常深度投入，适度参与效果最好。沅陵六中公民态度未见显著提升，可能与学业压力更大或外部支撑不足有关。
+  </div>
+</section>
+
+<!-- RQ7 -->
+<section id="rq7">
+  <div class="section-label"><span class="section-num">7</span>问题七</div>
+  <h2 class="section-title">PEER对学生发展有什么影响？通过什么机制？两校效果一样吗？</h2>
+  <p class="section-sub">这是最核心的问题。用611名通过注意力筛查的有效学生数据，检验PEER参与的效果和背后的作用路径。</p>
+
+  <h3 style="font-family:'Noto Serif SC';font-size:1.05rem;color:var(--navy);margin-bottom:0.75rem;">PEER参与的直接效应（N=611）</h3>
+  <div class="table-wrap fade-in">
+    <table>
+      <thead><tr><th>心理发展维度</th><th class="center">B系数</th><th class="center">p值</th><th class="center">显著性</th><th>解读</th></tr></thead>
+      <tbody>
+        <tr><td>自我效能感</td><td class="center">+0.018</td><td class="center">0.668</td><td class="center"><span class="tag-sig tag-ns">不显著</span></td><td>直接效果不明显</td></tr>
+        <tr><td>心理韧性</td><td class="center">−0.033</td><td class="center">0.489</td><td class="center"><span class="tag-sig tag-ns">不显著</span></td><td>直接效果不明显</td></tr>
+        <tr class="hl-green"><td><strong>社会支持感</strong></td><td class="center"><strong>+0.325</strong></td><td class="center">&lt;.001</td><td class="center"><span class="tag-sig tag-pos">极显著 ***</span></td><td>最稳健的直接效果：参与者社会支持感明显更高</td></tr>
+        <tr><td>公民参与</td><td class="center">+0.088</td><td class="center">0.125</td><td class="center"><span class="tag-sig tag-ns">接近显著</span></td><td>有正向倾向但未达显著</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="font-family:'Noto Serif SC';font-size:1.05rem;color:var(--navy);margin:1.75rem 0 0.75rem;">PEER是通过什么路径产生影响的？</h3>
+  <p style="font-size:0.92rem;margin-bottom:1rem;color:var(--muted);">直接效果有限，但通过归属感与获得感这个"中间人"，PEER的影响变得清晰很多：<strong>参与PEER → 产生归属感和获得感 → 带动各维度发展</strong></p>
+
+  <!-- Path Diagram SVG -->
+  <div class="path-diagram fade-in">
+    <svg class="path-svg" viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="font-family:'Noto Sans SC',sans-serif">
+      <!-- Defs -->
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#2563a8"/>
+        </marker>
+        <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#3d8a4e"/>
+        </marker>
+        <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#c8820a"/>
+        </marker>
+        <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+        </marker>
+      </defs>
+
+      <!-- PEER box -->
+      <rect x="20" y="130" width="150" height="80" rx="10" fill="#ddeaf7" stroke="#2563a8" stroke-width="2"/>
+      <text x="95" y="162" text-anchor="middle" fill="#1a2f55" font-size="13" font-weight="bold">PEER参与</text>
+      <text x="95" y="180" text-anchor="middle" fill="#555" font-size="10">（是否参与及参与强度）</text>
+      <text x="95" y="196" text-anchor="middle" fill="#555" font-size="10">N=611</text>
+
+      <!-- Mediator box -->
+      <rect x="300" y="130" width="160" height="80" rx="10" fill="#dff0e4" stroke="#3d8a4e" stroke-width="2"/>
+      <text x="380" y="158" text-anchor="middle" fill="#1a2f55" font-size="13" font-weight="bold">归属感</text>
+      <text x="380" y="176" text-anchor="middle" fill="#1a2f55" font-size="13" font-weight="bold">与获得感</text>
+      <text x="380" y="196" text-anchor="middle" fill="#666" font-size="10">（中介变量）</text>
+
+      <!-- Outcome boxes -->
+      <rect x="590" y="40" width="150" height="52" rx="8" fill="#fdf3d4" stroke="#c8820a" stroke-width="1.5"/>
+      <text x="665" y="64" text-anchor="middle" fill="#1a2f55" font-size="12" font-weight="600">自我效能感</text>
+      <text x="665" y="80" text-anchor="middle" fill="#888" font-size="10">b=0.078***</text>
+
+      <rect x="590" y="107" width="150" height="52" rx="8" fill="#fdf3d4" stroke="#c8820a" stroke-width="1.5"/>
+      <text x="665" y="131" text-anchor="middle" fill="#1a2f55" font-size="12" font-weight="600">心理韧性</text>
+      <text x="665" y="147" text-anchor="middle" fill="#888" font-size="10">b=0.071***</text>
+
+      <rect x="590" y="174" width="150" height="52" rx="8" fill="#dff0e4" stroke="#3d8a4e" stroke-width="2"/>
+      <text x="665" y="198" text-anchor="middle" fill="#1a2f55" font-size="12" font-weight="600">社会支持感</text>
+      <text x="665" y="214" text-anchor="middle" fill="#3d8a4e" font-size="10">b=0.179*** 最强</text>
+
+      <rect x="590" y="241" width="150" height="52" rx="8" fill="#fdf3d4" stroke="#c8820a" stroke-width="1.5"/>
+      <text x="665" y="265" text-anchor="middle" fill="#1a2f55" font-size="12" font-weight="600">公民参与</text>
+      <text x="665" y="281" text-anchor="middle" fill="#888" font-size="10">b=0.130***</text>
+
+      <!-- a-path arrow -->
+      <line x1="172" y1="170" x2="296" y2="170" stroke="#3d8a4e" stroke-width="2.5" marker-end="url(#arr-green)"/>
+      <rect x="192" y="148" width="90" height="34" rx="4" fill="white" opacity="0.9"/>
+      <text x="237" y="161" text-anchor="middle" fill="#3d8a4e" font-size="11" font-weight="700">a路径</text>
+      <text x="237" y="175" text-anchor="middle" fill="#3d8a4e" font-size="10">B=0.668***</text>
+
+      <!-- b-path arrows -->
+      <line x1="462" y1="155" x2="586" y2="75" stroke="#c8820a" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+      <line x1="462" y1="163" x2="586" y2="140" stroke="#c8820a" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+      <line x1="462" y1="170" x2="586" y2="200" stroke="#3d8a4e" stroke-width="2.5" marker-end="url(#arr-green)"/>
+      <line x1="462" y1="178" x2="586" y2="265" stroke="#c8820a" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+
+      <!-- Direct path (curved) -->
+      <path d="M 170 200 Q 380 300 586 210" fill="none" stroke="#2563a8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+      <rect x="305" y="282" width="180" height="32" rx="4" fill="white" opacity="0.9"/>
+      <text x="395" y="294" text-anchor="middle" fill="#2563a8" font-size="10">直接效应：仅社会支持显著</text>
+      <text x="395" y="308" text-anchor="middle" fill="#2563a8" font-size="10">B=0.325***</text>
+
+      <!-- School moderation box -->
+      <rect x="280" y="270" width="0" height="0" rx="6" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+
+      <!-- School moderation label at bottom -->
+      <rect x="20" y="270" width="230" height="55" rx="8" fill="#f7f5f0" stroke="#aaa" stroke-width="1.5"/>
+      <text x="135" y="292" text-anchor="middle" fill="#555" font-size="11" font-weight="600">调节变量：学校情境</text>
+      <text x="135" y="308" text-anchor="middle" fill="#888" font-size="9">桑植一中效应更强；沅陵六中减弱</text>
+      <text x="135" y="320" text-anchor="middle" fill="#888" font-size="9">交互项 B = −0.26 ~ −0.57*</text>
+      <line x1="250" y1="280" x2="380" y2="240" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-gray)"/>
+    </svg>
+  </div>
+
+  <div class="mech-grid fade-in">
+    <div class="mech-card">
+      <div class="label">PEER参与 → 归属获得感</div>
+      <div class="coef">0.668</div>
+      <div class="path-b">a路径 / p &lt; .001 *** / 核心起点</div>
+    </div>
+    <div class="mech-card green">
+      <div class="label">归属获得感 → 社会支持（最强）</div>
+      <div class="coef" style="color:var(--green)">0.179</div>
+      <div class="path-b">b路径 / p &lt; .001 ***</div>
+    </div>
+    <div class="mech-card amber">
+      <div class="label">归属获得感 → 公民参与</div>
+      <div class="coef" style="color:var(--amber)">0.130</div>
+      <div class="path-b">b路径 / p &lt; .001 ***</div>
+    </div>
+    <div class="mech-card">
+      <div class="label">归属获得感 → 自我效能感</div>
+      <div class="coef">0.078</div>
+      <div class="path-b">b路径 / p &lt; .001 ***</div>
+    </div>
+    <div class="mech-card">
+      <div class="label">归属获得感 → 心理韧性</div>
+      <div class="coef">0.071</div>
+      <div class="path-b">b路径 / p &lt; .001 ***</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Noto Serif SC';font-size:1.05rem;color:var(--navy);margin:1.75rem 0 0.75rem;">两所学校的效果一样吗？（调节效应）</h3>
+
+  <div class="chart-card fade-in">
+    <h3>PEER参与效应在两校的差异：简单斜率图</h3>
+    <p>斜率越陡 = PEER对该指标影响越强；沅陵六中的斜率均更平坦甚至逆转</p>
+    <div class="chart-container" style="height:280px">
+      <canvas id="rq7SlopeChart"></canvas>
+    </div>
+  </div>
+
+  <div class="table-wrap fade-in" style="margin-top:1rem">
+    <table>
+      <thead><tr><th>维度</th><th class="center">交互项系数B</th><th class="center">p值</th><th class="center">显著性</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr class="hl-yellow"><td>自我效能感</td><td class="center">−0.264</td><td class="center">0.012</td><td class="center"><span class="tag-sig tag-neg">显著 *</span></td><td>PEER在沅陵六中的效应明显减弱</td></tr>
+        <tr class="hl-yellow"><td><strong>社会支持感</strong></td><td class="center">−0.574</td><td class="center">0.002</td><td class="center"><span class="tag-sig tag-neg">极显著 **</span></td><td>PEER提升社会支持仅在桑植一中稳定</td></tr>
+        <tr class="hl-yellow"><td>公民参与</td><td class="center">−0.351</td><td class="center">0.014</td><td class="center"><span class="tag-sig tag-neg">显著 *</span></td><td>PEER对公民参与的促进在沅陵六中消失</td></tr>
+      </tbody>
+    </table>
+    <p class="note">注：交互项均为负值，表示PEER效应在沅陵六中弱于桑植一中（学校编码0=桑植，1=沅陵）。</p>
+  </div>
+
+  <div class="insight">
+    <span class="insight-icon">💡</span>
+    <strong>PEER真正的价值在于创造归属感——但学校环境决定了这种归属感能否转化为成长。</strong>PEER参与对社会支持的直接效果最稳健；对其他维度则通过归属获得感间接发挥作用（所有路径均极显著）。这说明PEER的核心不应是活动数量，而是<strong>活动质量——学生有没有真实的连接和成长体验</strong>。然而同样的PEER，在桑植一中效果显著，在沅陵六中效果大幅减弱甚至消失，提示：要让PEER真正发挥作用，可能需要同时关注学校整体的支持环境建设。
+  </div>
+</section>
+
+<!-- SYNTHESIS -->
+<section id="synthesis">
+  <div class="section-label"><span class="section-num">✦</span>综合发现</div>
+  <h2 class="section-title">把七个问题串起来看</h2>
+  <p class="section-sub">当七个独立的发现汇聚在一起，呈现出一幅关于县域高中生成长的更完整图景。</p>
+
+  <div class="finding-block fade-in">
+    <div class="finding-num">1</div>
+    <div>
+      <div class="finding-title">学校环境的力量超出预期</div>
+      <div class="finding-body">控制了家庭背景和成绩之后，就读哪所学校本身对学生发展有显著独立影响，四个维度全部显著。学校不只是传授知识的地方——它的文化氛围、师生关系、资源体系，都在悄悄塑造着学生的内心世界。在社会支持维度上，学校的影响最大（B=−0.481***）。</div>
+    </div>
+  </div>
+  <div class="finding-block fade-in">
+    <div class="finding-num">2</div>
+    <div>
+      <div class="finding-title">有知识的父母比有钱的父母影响更大</div>
+      <div class="finding-body">家庭经济条件本身没有显著的独立影响，但父母的受教育程度对学生自我效能感有独立正效应。教育资源的传递更多通过文化熏陶和成长期待发生，而不仅仅靠经济支撑。</div>
+    </div>
+  </div>
+  <div class="finding-block fade-in">
+    <div class="finding-num">3</div>
+    <div>
+      <div class="finding-title">留守学生有隐藏的成长韧性</div>
+      <div class="finding-body">留守学生高一时状态更差是事实，但他们的自我效能感提升速度更快，展现出令人惊讶的"追赶潜力"。这提醒我们不要用静态眼光看待留守群体——但留守对人际支持网络的影响具有结构性，不会随年级增长自然消解，需要主动干预。</div>
+    </div>
+  </div>
+  <div class="finding-block fade-in">
+    <div class="finding-num">4</div>
+    <div>
+      <div class="finding-title">好学校有好氛围，不只有竞争压力</div>
+      <div class="finding-body">在这两所县域学校中，进入整体水平更高的学校对学生自信心有正向作用——而不是通常担心的那种"被比较打击"。在县域情境中，同学之间相互激励（同伴溢出效应）可能强于相互比较带来的打击。</div>
+    </div>
+  </div>
+  <div class="finding-block fade-in">
+    <div class="finding-num">5</div>
+    <div>
+      <div class="finding-title">PEER真正的价值在于创造归属感</div>
+      <div class="finding-body">PEER的直接效果集中在社会支持；对其他维度的影响，是通过让学生感受到被接纳、被看见、有所成长来间接实现的。这说明项目的核心不应该是"活动数量"，而是活动质量——学生有没有真实的连接和成长体验。中强度参与效果最好，提示PEER有一个最优参与区间。</div>
+    </div>
+  </div>
+  <div class="finding-block fade-in">
+    <div class="finding-num">6</div>
+    <div>
+      <div class="finding-title">沅陵六中的情况值得深入探讨</div>
+      <div class="finding-body">PEER在沅陵六中的效果明显弱于桑植一中。这不是坏消息，而是一个重要的研究问题：是学业压力过大让学生无暇吸收PEER的支持？还是实施方式需要因地制宜？还是学校整体的支持生态还需要进一步建设？这些问题值得在下一阶段重点关注。</div>
+    </div>
+  </div>
+
+  <!-- Limitations -->
+  <h3 style="font-family:'Noto Serif SC';font-size:1.05rem;color:var(--navy);margin:2rem 0 0.75rem;">研究的局限</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;" class="fade-in">
+    <div class="term-item"><div class="abbr">公民参与量表的可比性</div><div class="def">两年题目表述有细微差别，跨年比较的严格性还有提升空间，未进行正式测量不变性检验。</div></div>
+    <div class="term-item"><div class="abbr">高一成绩数据不够规范</div><div class="def">年级排名为填空题，701/775有效，46人数据无法解析（计为0），存在测量误差。</div></div>
+    <div class="term-item"><div class="abbr">两校样本比例不均衡</div><div class="def">桑植608人 vs 沅陵167人，约3.6:1。沅陵六中部分分析的统计效力有限。</div></div>
+    <div class="term-item"><div class="abbr">共情维度无法追踪</div><div class="def">第二年问卷未包含共情量表，该维度无法纳入纵向分析。</div></div>
+    <div class="term-item"><div class="abbr">自我报告偏差</div><div class="def">所有数据均为学生自填，留守、家庭经济等敏感问题可能存在社会期许偏差。</div></div>
+    <div class="term-item"><div class="abbr">高强度PEER参与样本偏小</div><div class="def">管委会/冬旅人参与者N=30，统计效力有限，相关结论需要更多数据支撑。</div></div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <strong>县域高中生心理发展追踪研究</strong> · PEER 毅恒挚友 · 2024–2025学年<br>
+  桑植一中 + 沅陵六中 · N=775 · 七项研究问题综合分析报告
+</footer>
+
+<script>
+// ── Chart.js global defaults ──────────────────────────
+Chart.defaults.font.family = "'Noto Sans SC', sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#444';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 12;
+
+const SANG = '#2563a8', YUAN = '#c85c1a', PEER = '#3d8a4e';
+const SANG_L = '#BDD7EE', YUAN_L = '#fde8d4', PEER_L = '#dff0e4';
+const NAVY = '#1a2f55';
+
+// ── RQ1: Grouped bar ──────────────────────────────────
+new Chart(document.getElementById('rq1CompareChart'), {
+  type: 'bar',
+  data: {
+    labels: ['家庭经济\n(5分制)', '父母学历\n(11分制)', '高一排名\n百分位(%)'],
+    datasets: [
+      { label: '桑植一中', data: [2.80/5*100, 5.08/11*100, 52.7], backgroundColor: SANG, borderRadius: 4 },
+      { label: '沅陵六中', data: [2.69/5*100, 5.03/11*100, 44.6], backgroundColor: YUAN, borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { beginAtZero: true, max: 70, title: { display: true, text: '百分比 (%)' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── RQ1: Left-behind doughnut ────────────────────────
+new Chart(document.getElementById('rq1LeftBehindChart'), {
+  type: 'bar',
+  data: {
+    labels: ['留守比例', '非留守比例'],
+    datasets: [
+      { label: '桑植一中', data: [55.9, 44.1], backgroundColor: [SANG, SANG_L], borderRadius: 4 },
+      { label: '沅陵六中', data: [66.5, 33.5], backgroundColor: [YUAN, YUAN_L], borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { stacked: false, grid: { display: false } },
+      y: { max: 80, title: { display: true, text: '比例 (%)' }, grid: { color: '#f0ede6' } }
+    }
+  }
+});
+
+// ── RQ2: Overall change ───────────────────────────────
+const rq2Labels = ['自我效能感\n(4点)', '心理韧性\n(5点)', '社会支持感\n(7点)', '公民参与\n(综合)'];
+const t1pct = [2.273/4*100, 3.362/5*100, 5.181/7*100, 3.828/6.143*100];
+const t2pct = [2.537/4*100, 3.468/5*100, 5.139/7*100, 4.168/6.143*100];
+new Chart(document.getElementById('rq2OverallChart'), {
+  type: 'bar',
+  data: {
+    labels: rq2Labels,
+    datasets: [
+      { label: '高一（基线）', data: t1pct, backgroundColor: ['#a8c8f0','#a8c8f0','#a8c8f0','#a8c8f0'], borderRadius: 4 },
+      { label: '高二（追踪）', data: t2pct, backgroundColor: [SANG, SANG, '#888', PEER], borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { min: 40, max: 80, title: { display: true, text: '百分比得分 (%)' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── RQ2: School radar ────────────────────────────────
+new Chart(document.getElementById('rq2SchoolChart'), {
+  type: 'radar',
+  data: {
+    labels: ['自我效能感', '心理韧性', '社会支持感', '公民参与'],
+    datasets: [
+      { label: '桑植一中 高一', data: [2.296/4*100, 3.358/5*100, 5.202/7*100, 3.850/6.143*100],
+        borderColor: SANG, backgroundColor: 'rgba(37,99,168,0.08)', borderDash: [4,2], pointRadius: 3 },
+      { label: '桑植一中 高二', data: [2.588/4*100, 3.458/5*100, 5.193/7*100, 4.215/6.143*100],
+        borderColor: SANG, backgroundColor: 'rgba(37,99,168,0.12)', pointRadius: 4, borderWidth: 2.5 },
+      { label: '沅陵六中 高一', data: [2.197/4*100, 3.378/5*100, 5.100/7*100, 3.744/6.143*100],
+        borderColor: YUAN, backgroundColor: 'rgba(200,92,26,0.06)', borderDash: [4,2], pointRadius: 3 },
+      { label: '沅陵六中 高二', data: [2.361/4*100, 3.506/5*100, 4.933/7*100, 3.982/6.143*100],
+        borderColor: YUAN, backgroundColor: 'rgba(200,92,26,0.1)', pointRadius: 4, borderWidth: 2.5 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } },
+    scales: { r: { min: 45, max: 75, ticks: { font: { size: 9 } } } }
+  }
+});
+
+// ── RQ2: Civic sub ────────────────────────────────────
+new Chart(document.getElementById('rq2CivicChart'), {
+  type: 'bar',
+  data: {
+    labels: ['公民态度（7点量表）', '公民行为（5点量表）'],
+    datasets: [
+      { label: '高一', data: [5.061/7*100, 2.596/5*100], backgroundColor: '#a8c8f0', borderRadius: 4 },
+      { label: '高二', data: [5.262/7*100, 3.073/5*100], backgroundColor: PEER, borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { callbacks: { afterLabel: ctx => ctx.datasetIndex === 1 && ctx.dataIndex === 0 ? 'Δ=+0.20 ***' : ctx.datasetIndex === 1 ? 'Δ=+0.48 ***' : '' } }
+    },
+    scales: { y: { min: 40, max: 75, title: { display: true, text: '百分比得分(%)' }, grid: { color: '#f0ede6' } }, x: { grid: { display: false } } }
+  }
+});
+
+// ── RQ3: Heat-like grouped bar ────────────────────────
+const heatColors = (vals) => vals.map(v =>
+  v <= -0.3 ? '#c00000' : v <= -0.1 ? '#e05050' : v < 0 ? '#f4a4a4' :
+  v >= 0.1 ? '#2d8a3e' : v > 0 ? '#7cbf8a' : '#ccc'
+);
+const rq3Data = {
+  labels: ['学校\n(沅陵=1)', '家庭经济\n条件', '父母\n学历', '留守\n经历', '高一\n成绩排名'],
+  gse: [-0.204, 0.016, 0.041, 0.131, 0.052],
+  brs: [-0.170, 0.010, 0.030, 0.046, 0.178],
+  msp: [-0.481, 0.094, 0.026, -0.068, 0.195],
+  civ: [-0.221, 0.080, 0.018, 0.018, 0.058],
+};
+new Chart(document.getElementById('rq3HeatChart'), {
+  type: 'bar',
+  data: {
+    labels: rq3Data.labels,
+    datasets: [
+      { label: '→自我效能感', data: rq3Data.gse, backgroundColor: heatColors(rq3Data.gse), borderRadius: 3 },
+      { label: '→心理韧性',   data: rq3Data.brs, backgroundColor: heatColors(rq3Data.brs), borderRadius: 3 },
+      { label: '→社会支持',   data: rq3Data.msp, backgroundColor: heatColors(rq3Data.msp), borderRadius: 3 },
+      { label: '→公民参与',   data: rq3Data.civ, backgroundColor: heatColors(rq3Data.civ), borderRadius: 3 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { title: { display: true, text: 'B系数' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── RQ4: Effect size bar ──────────────────────────────
+new Chart(document.getElementById('rq4EffectChart'), {
+  type: 'bar',
+  data: {
+    labels: ['高一基线\n(控制变量)', '校内相对排名', '学校整体\n生源水平'],
+    datasets: [{
+      label: 'B系数（对高二自我效能感）',
+      data: [0.425, 0.081, 2.141],
+      backgroundColor: ['#ccc', '#ccc', PEER],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: {
+        afterLabel: ctx => ctx.dataIndex === 1 ? 'p=0.286 (不显著)' : ctx.dataIndex === 2 ? 'p=0.009 (显著**)' : 'p<.001'
+      }}
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: 'B系数' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── RQ5: Baseline comparison ──────────────────────────
+new Chart(document.getElementById('rq5BaselineChart'), {
+  type: 'bar',
+  data: {
+    labels: ['社会支持感（7点）', '自我效能感（4点）'],
+    datasets: [
+      { label: '非留守（N=324）', data: [5.353, 2.332], backgroundColor: SANG, borderRadius: 4 },
+      { label: '留守（N=451）',   data: [5.059, 2.230], backgroundColor: YUAN, borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { min: 1.8, max: 6, title: { display: true, text: '量表均值' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── RQ5: Trajectory ───────────────────────────────────
+new Chart(document.getElementById('rq5TrajectoryChart'), {
+  type: 'line',
+  data: {
+    labels: ['高一', '高二'],
+    datasets: [
+      { label: '非留守 (N=319)',
+        data: [2.332, 2.332+0.193], borderColor: SANG, backgroundColor: 'rgba(37,99,168,0.08)',
+        pointRadius: 6, pointBackgroundColor: SANG, fill: true, tension: 0.1, borderWidth: 2.5 },
+      { label: '留守 (N=445)',
+        data: [2.230, 2.230+0.316], borderColor: YUAN, backgroundColor: 'rgba(200,92,26,0.08)',
+        pointRadius: 6, pointBackgroundColor: YUAN, fill: true, tension: 0.1, borderWidth: 2.5, borderDash: [5,3] },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)}` } }
+    },
+    scales: {
+      y: { min: 2.1, max: 2.65, title: { display: true, text: '自我效能感均值（4点）' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── RQ6: School civic ─────────────────────────────────
+new Chart(document.getElementById('rq6SchoolChart'), {
+  type: 'bar',
+  data: {
+    labels: ['公民态度（高一）','公民态度（高二）','公民行为（高一）','公民行为（高二）'],
+    datasets: [
+      { label: '桑植一中', data: [5.096, 5.322, 2.604/5*7, 3.109/5*7], backgroundColor: SANG, borderRadius: 3 },
+      { label: '沅陵六中', data: [4.928, 5.030, 2.561/5*7, 2.934/5*7], backgroundColor: YUAN, borderRadius: 3 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      y: { min: 2, max: 6.5, title: { display: true, text: '换算为7点均值' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+    }
+  }
+});
+
+// ── RQ6: PEER intensity ───────────────────────────────
+new Chart(document.getElementById('rq6PeerChart'), {
+  type: 'bar',
+  data: {
+    labels: ['未参与\n(N=344)', '低强度\n自习/看书\n(N=305)', '中强度\n活动/友毅思\n(N=81)', '高强度\n管委会/冬旅人\n(N=30)'],
+    datasets: [{
+      label: '公民参与提升幅度Δ',
+      data: [0.330, 0.299, 0.602, 0.144],
+      backgroundColor: ['#aaa', '#aaa', PEER, '#e0b46a'],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, max: 0.75, title: { display: true, text: '公民参与变化量Δ' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+    }
+  }
+});
+
+// ── RQ7: Slope chart ──────────────────────────────────
+new Chart(document.getElementById('rq7SlopeChart'), {
+  type: 'line',
+  data: {
+    labels: ['未参与PEER', '参与PEER'],
+    datasets: [
+      { label: '桑植一中 → 自我效能感', data: [2.28, 2.28+0.018],
+        borderColor: SANG, pointRadius: 5, pointBackgroundColor: SANG, fill: false, borderWidth: 2.5 },
+      { label: '沅陵六中 → 自我效能感', data: [2.20, 2.20+(0.018-0.264)],
+        borderColor: SANG, pointRadius: 5, borderDash: [5,3], fill: false, borderWidth: 2, pointStyle: 'triangle', pointBackgroundColor: '#fff', pointBorderColor: SANG },
+      { label: '桑植一中 → 社会支持', data: [5.15, 5.15+0.325/7*4],
+        borderColor: PEER, pointRadius: 5, pointBackgroundColor: PEER, fill: false, borderWidth: 2.5 },
+      { label: '沅陵六中 → 社会支持', data: [4.90, 4.90+(0.325-0.574)/7*4],
+        borderColor: PEER, pointRadius: 5, borderDash: [5,3], fill: false, borderWidth: 2, pointStyle: 'triangle', pointBackgroundColor: '#fff', pointBorderColor: PEER },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } },
+    scales: {
+      y: { title: { display: true, text: '预测得分（各量表）' }, grid: { color: '#f0ede6' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── Scroll animation ──────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Nav active highlight ───────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+});
+</script>
+</body>
+</html>
